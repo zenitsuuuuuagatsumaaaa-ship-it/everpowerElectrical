@@ -339,4 +339,4 @@ html:not(.js) :is(.inquiry,.assistant-trigger) { display: none; }
   .founder-pill { padding: 14px 30px; }
 }
 
-.footer-contact address a[href^="mailto:"] { font-size: .88rem; white-space: nowrap; }
+.footer-contact address a[href*="mail.google.com"] { font-size: .88rem; white-space: nowrap; }

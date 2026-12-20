@@ -177,7 +177,7 @@ inquiry.addEventListener('submit', event => {
 
   channel = event.submitter?.value === 'email' ? 'email' : 'whatsapp';
   const href = channel === 'email'
-    ? 'mailto:everpowerengineers@gmail.com?subject=' + encodeURIComponent('MEP project inquiry | ' + fieldText('company')) + '&body=' + encodeURIComponent(message)
+    ? 'https://mail.google.com/mail/?view=cm&fs=1&to=everpowerengineers@gmail.com&su=' + encodeURIComponent('MEP project inquiry | ' + fieldText('company')) + '&body=' + encodeURIComponent(message)
     : 'https://wa.me/916381413466?text=' + encodeURIComponent(message);
   showInquiryDraft(channel, href);
   $('#inquiry-fallback').click();
