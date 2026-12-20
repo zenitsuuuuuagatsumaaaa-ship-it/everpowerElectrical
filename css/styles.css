@@ -338,6 +338,7 @@ html:not(.js) :is(.inquiry,.assistant-trigger) { display: none; }
   .founder-grid { grid-template-columns: 1fr; gap: 18px; text-align: center; }
   .founder-section .section-kicker { justify-content: center; }
   .founder-text { margin-inline: auto; }
+  .founder-photo { margin-bottom: 18px; }
   .founder-photo img { width: min(82vw,360px); }
   .founder-pill { padding: 14px 30px; }
 }
