@@ -77,19 +77,21 @@
       let finished = false;
       const finish = () => {
         if (finished) return; finished = true;
-        const wait = Math.max(0, 900 - (Date.now() - start));
+        const wait = Math.max(0, 2200 - (Date.now() - start));
         setTimeout(() => { entry.classList.add('done'); setTimeout(() => entry.remove(), 750); }, wait);
       };
-      const imgs = [...document.querySelectorAll('img')];
-      let pending = imgs.filter(img => !img.complete).length;
-      if (!pending) finish();
-      imgs.forEach(img => {
-        if (img.complete) return;
-        const done = () => { if (--pending <= 0) finish(); };
-        img.addEventListener('load', done, { once: true });
-        img.addEventListener('error', done, { once: true });
-      });
-      setTimeout(finish, 4000);
+      const ready = () => {
+        const imgs = [...document.querySelectorAll('img')];
+        const imgWait = Promise.all(imgs.map(img => img.complete ? Promise.resolve() : new Promise(res => {
+          img.addEventListener('load', res, { once: true });
+          img.addEventListener('error', res, { once: true });
+        })));
+        const fontWait = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+        const loadWait = document.readyState === 'complete' ? Promise.resolve() : new Promise(res => addEventListener('load', res, { once: true }));
+        Promise.all([imgWait, fontWait, loadWait]).then(finish);
+      };
+      if (document.readyState === 'loading') addEventListener('DOMContentLoaded', ready, { once: true }); else ready();
+      setTimeout(finish, 6000);
     })();
   </script>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
