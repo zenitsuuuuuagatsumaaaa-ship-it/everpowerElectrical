@@ -86,7 +86,7 @@
         entry.classList.add('done'); setTimeout(() => location.reload(), 350);
       };
       const ready = () => {
-        const imgs = [...document.querySelectorAll('img')];
+        const imgs = [...document.querySelectorAll('img:not([loading="lazy"])')];
         const imgWait = Promise.all(imgs.map(img => img.complete ? Promise.resolve() : new Promise(res => {
           img.addEventListener('load', res, { once: true });
           img.addEventListener('error', res, { once: true });
@@ -98,6 +98,7 @@
         Promise.all([imgWait, fontWait, loadWait, buildingWait]).then(finish);
       };
       if (document.readyState === 'loading') addEventListener('DOMContentLoaded', ready, { once: true }); else ready();
+      setTimeout(finish, 12000);
     })();
   </script>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
