@@ -32,21 +32,66 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=13">
-  <link rel="stylesheet" href="css/why-everpower.css?v=13">
-  <link rel="stylesheet" href="css/ambient-grid.css?v=13">
-  <link rel="stylesheet" href="css/process-scene.css?v=13">
-  <link rel="stylesheet" href="css/fire-protection-animation.css?v=13">
-  <link rel="stylesheet" href="css/automation.css?v=13">
-  <script src="js/ambient-grid.js?v=13" defer></script>
-  <script src="js/content.js?v=13" defer></script>
-  <script src="js/app.js?v=13" defer></script>
-  <script src="js/process-scene.js?v=13" defer></script>
-  <script src="js/why-everpower.js?v=13" defer></script>
-  <script src="js/hero-tower.js?v=13" defer></script><script src="js/automation.js?v=13" defer></script>
-  <script src="js/fire-protection-animation.js?v=13" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=14">
+  <link rel="stylesheet" href="css/why-everpower.css?v=14">
+  <link rel="stylesheet" href="css/ambient-grid.css?v=14">
+  <link rel="stylesheet" href="css/process-scene.css?v=14">
+  <link rel="stylesheet" href="css/fire-protection-animation.css?v=14">
+  <link rel="stylesheet" href="css/automation.css?v=14">
+  <script src="js/ambient-grid.js?v=14" defer></script>
+  <script src="js/content.js?v=14" defer></script>
+  <script src="js/app.js?v=14" defer></script>
+  <script src="js/process-scene.js?v=14" defer></script>
+  <script src="js/why-everpower.js?v=14" defer></script>
+  <script src="js/hero-tower.js?v=14" defer></script><script src="js/automation.js?v=14" defer></script>
+  <script src="js/fire-protection-animation.js?v=14" defer></script>
+  <style>
+    .entry{position:fixed;inset:0;z-index:999;background:#0c0d0f;display:grid;place-items:center;text-align:center;overflow:hidden;transition:opacity .7s ease;font-family:"Space Grotesk",Inter,system-ui,sans-serif}
+    .entry.done{opacity:0;pointer-events:none}
+    .entry-name{position:relative;opacity:0;transform:translateY(14px);animation:entryIn .7s ease forwards;font-size:clamp(28px,6vw,52px);font-weight:700;color:#43444a;overflow:hidden;padding:6px 2px;line-height:1.1}
+    .entry-name::after{content:"Everpower Electric";position:absolute;inset:6px 2px;background:linear-gradient(100deg,transparent 18%,#e8c96a 47%,#fff6d8 52%,transparent 82%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:220% 100%;background-position:120% 0;animation:entryShine 1.15s .5s ease-in-out infinite}
+    @keyframes entryIn{to{opacity:1;transform:none}}
+    @keyframes entryShine{to{background-position:-120% 0}}
+    .entry-sub{opacity:0;animation:entryIn .6s .45s ease forwards;font-size:clamp(10px,2vw,13px);letter-spacing:.42em;color:#c9a84c;text-transform:uppercase;margin-top:10px;font-family:Inter,system-ui,sans-serif;font-weight:600}
+    .entry-glow{position:absolute;top:0;bottom:0;width:130px;background:linear-gradient(90deg,transparent,rgba(232,201,106,.13),transparent);transform:translateX(-170px) skewX(-14deg);animation:entryGlow 1.15s .5s ease-in-out infinite}
+    @keyframes entryGlow{to{transform:translateX(110vw) skewX(-14deg)}}
+    @media(prefers-reduced-motion:reduce){.entry{display:none}}
+  </style>
 </head>
 <body>
+  <div class="entry" id="entry" aria-hidden="true">
+    <div class="entry-glow"></div>
+    <div>
+      <div class="entry-name">Everpower Electric</div>
+      <div class="entry-sub">Engineers &amp; Associate</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const entry = document.getElementById('entry');
+      try {
+        if (sessionStorage.getItem('everpower-entry') || matchMedia('(prefers-reduced-motion: reduce)').matches) { entry.remove(); return; }
+        sessionStorage.setItem('everpower-entry', '1');
+      } catch (e) {}
+      const start = Date.now();
+      let finished = false;
+      const finish = () => {
+        if (finished) return; finished = true;
+        const wait = Math.max(0, 900 - (Date.now() - start));
+        setTimeout(() => { entry.classList.add('done'); setTimeout(() => entry.remove(), 750); }, wait);
+      };
+      const imgs = [...document.querySelectorAll('img')];
+      let pending = imgs.filter(img => !img.complete).length;
+      if (!pending) finish();
+      imgs.forEach(img => {
+        if (img.complete) return;
+        const done = () => { if (--pending <= 0) finish(); };
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+      });
+      setTimeout(finish, 4000);
+    })();
+  </script>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <filter id="client-logo-edge" color-interpolation-filters="sRGB">
       <!-- Select pale pixels near the transparent edge and gently reduce their coverage. -->
@@ -681,7 +726,7 @@
           <p data-t="automationIntro">Everpower designs and installs a system around how your home or building operates.</p>
         </div>
       </div>
-      <iframe class="automation-demo-frame" src="pages/smart-living-animation.html?v=13" title="Interactive smart living room controls" loading="lazy"></iframe>
+      <iframe class="automation-demo-frame" src="pages/smart-living-animation.html?v=14" title="Interactive smart living room controls" loading="lazy"></iframe>
       <a class="button primary process-cta" href="#contact" data-t="automationCta">Design my smart space</a>
     </section>
 
