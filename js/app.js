@@ -209,9 +209,9 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let logoAnimations = [];
 let marqueeWidth = 0;
 
-function updateMarquee() {
+function updateMarquee(force = false) {
   const width = marquee.clientWidth;
-  if (width === marqueeWidth && !reduceMotion.matches && logoAnimations.length) return;
+  if (!force && width === marqueeWidth && !reduceMotion.matches && logoAnimations.length) return;
 
   const previousTiming = logoAnimations[0]?.effect.getComputedTiming();
   const phase = previousTiming?.progress;
@@ -226,19 +226,22 @@ function updateMarquee() {
   marquee.classList.toggle('is-rolling', canRoll);
   if (!canRoll) return;
 
-  const minimumSpacing = 143;
   const pixelsPerSecond = 43;
-  let extraTravel = 0;
-  const gapOffsets = logoItems.map((item, index) => {
-    const offset = extraTravel;
-    const nextWidth = logoWidths[(index + 1) % logoItems.length];
-    // Leave room for one full mark as the next one enters on narrow screens.
-    const usableGap = width - 2 * edge - (logoWidths[index] + nextWidth) / 2 - minimumSpacing - 4;
-    extraTravel += Math.min(Number(item.dataset.gapAfter ?? 0), Math.max(0, usableGap));
-    return offset;
+  // One equal edge-to-edge gap between every pair of logos, whatever
+  // width each logo renders at. (The old code added per-logo extras on
+  // top of a fixed centre-to-centre spacing, so narrow logos got big
+  // gaps and full-width logos got squeezed ones.)
+  const gap = width < 760 ? 40 : 56;
+  const travel = logoWidths.reduce((sum, logoWidth) => sum + logoWidth, 0)
+    + logoItems.length * gap;
+  // Distance each logo sits behind the first one along the loop.
+  const offsets = [];
+  let cursor = 0;
+  logoWidths.forEach((logoWidth, index) => {
+    offsets.push(cursor);
+    const nextWidth = logoWidths[(index + 1) % logoWidths.length];
+    cursor += (logoWidth + nextWidth) / 2 + gap;
   });
-  const travel = Math.max(width + widest + 2 * edge, logoItems.length * minimumSpacing + extraTravel);
-  const spacing = (travel - extraTravel) / logoItems.length;
   const duration = travel * 1000 / pixelsPerSecond;
   const start = width + widest / 2 + edge;
   const firstOffset = phase == null ? start - Math.min(70, width / 2) : phase * travel;
@@ -256,18 +259,24 @@ function updateMarquee() {
       offset: distance / travel
     }));
     const animation = item.animate(keyframes, { duration, iterations: Infinity });
-    const offset = (firstOffset + travel - index * spacing - gapOffsets[index]) % travel;
+    const offset = (firstOffset + travel - offsets[index]) % travel;
     animation.currentTime = offset / travel * duration;
     return animation;
   });
 }
 
 updateMarquee();
-reduceMotion.addEventListener('change', updateMarquee);
+// Logo widths are only final once each image has loaded; recalculate
+// then so the gaps are measured from the real rendered widths.
+logoItems.forEach(item => {
+  const image = item.firstElementChild;
+  if (!image.complete) image.addEventListener('load', () => updateMarquee(true), { once: true });
+});
+reduceMotion.addEventListener('change', () => updateMarquee(true));
 if ('ResizeObserver' in window) {
-  new ResizeObserver(updateMarquee).observe(marquee);
+  new ResizeObserver(() => updateMarquee()).observe(marquee);
 } else {
-  window.addEventListener('resize', updateMarquee);
+  window.addEventListener('resize', () => updateMarquee());
 }
 
 if ('IntersectionObserver' in window) {
