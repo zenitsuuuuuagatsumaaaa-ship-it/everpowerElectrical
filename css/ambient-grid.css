@@ -1,3 +1,4 @@
+/* Ambient gold grid background layer (fixed, behind all content). */
 /* Mount the background as a direct child of body. Keep opaque section fills
    only where intentionally required. Do not change existing page layout. */
 body {

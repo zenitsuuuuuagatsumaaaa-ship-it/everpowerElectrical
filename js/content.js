@@ -1,3 +1,6 @@
+/* Everpower site — all translatable content in one place.
+   copy[key] = [Tamil, Hindi]; English text lives in index.html (data-t attributes).
+   services/steps/questions entries use [English, Tamil, Hindi] order. */
 const copy = {
   skip: ['முதன்மை உள்ளடக்கத்திற்குச் செல்லவும்', 'मुख्य सामग्री पर जाएँ'],
   navServices: ['சேவைகள்', 'सेवाएँ'],
@@ -132,7 +135,8 @@ const copy = {
   footerServicePlumbing: ['குழாயமைப்பு மற்றும் சுகாதாரக் குழாய்கள்', 'प्लंबिंग और सैनिटरी पाइपिंग'],
   footerServiceMechanical: ['இயந்திர அமைப்புகள் மற்றும் HVAC காற்றுக் குழாய்கள்', 'मैकेनिकल और HVAC डक्टिंग'],
   rights: ['© 2026 Everpower Electric Engineers & Associate. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.', '© 2026 Everpower Electric Engineers & Associate. सर्वाधिकार सुरक्षित।'],
-  quickAnswers: ['திட்டம் பற்றிய விரைவான பதில்கள்', 'परियोजना के त्वरित जवाब'],
+  quickAnswers: ["எவர்பவர் உதவியாளர்","एवरपावर असिस्टेंट"],
+  assistantOnline: ['பொதுவாக உடனே பதில் வரும்','आमतौर पर तुरंत जवाब मिलता है'],
   assistantIntro: ['Everpower உடன் பணிபுரிவது பற்றிய கேள்வியைத் தேர்ந்தெடுக்கவும்.', 'Everpower के साथ काम करने के बारे में कोई सवाल चुनें।']
 };
 

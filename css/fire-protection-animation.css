@@ -1,3 +1,4 @@
+/* Fire Protection section: animation stage, status text and legend. */
 #fire-protection .fire-animation { margin-top: clamp(24px, 4vw, 48px); color: #e9e9e7; }
 #fire-protection .fire-stage { position: relative; width: 100%; height: clamp(347px, 59.2vw, 663px); overflow: hidden; }
 #fire-protection .fire-stage canvas { display: block; width: 100%; height: 100%; }

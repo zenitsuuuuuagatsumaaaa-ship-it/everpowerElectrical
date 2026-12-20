@@ -1,3 +1,6 @@
+/* Hero building animation (canvas): 8-level tower assembling floor by floor,
+   with electrical/plumbing/mechanical/fire systems. Signals the entry overlay
+   when the intro has started (everpower-building-ready). */
 (() => {
   'use strict';
 

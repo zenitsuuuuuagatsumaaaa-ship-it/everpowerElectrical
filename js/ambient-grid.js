@@ -1,3 +1,5 @@
+/* Ambient background: animated gold grid + dots behind every section.
+   Pauses when the tab is hidden to save battery/performance. */
 /* Everpower Ambient Energy Grid — approved blinking-only edition.
    No dependencies, moving particles, hover effects, or scroll hijacking. */
 (() => {

@@ -1,3 +1,5 @@
+/* Fire Protection section animation (canvas): warehouse cutaway, localized fire,
+   alarm beacon, sprinkler response. Status text follows site language. */
 (()=>{'use strict';const root=document.querySelector('#fire-protection .fire-animation'),c=root.querySelector('canvas'),g=c.getContext('2d'),status=root.querySelector('[data-fire-status]');if(!g)return;let elapsed=0,last=null,playing=false,raf=0,started=false,entryRaf=0,lastCenterDistance=null;const W=16,D=10,H=5.1,a=.68,b=.48;let s,cx,cy,w,h;const clamp=(x)=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)},rnd=n=>{let x=Math.sin(n*127.1+31.7)*43758.5453;return x-Math.floor(x)};
 function P(x,y,z=0){return[cx+s*((x-W/2)*Math.cos(a)-(y-D/2)*Math.sin(a)),cy+s*(((x-W/2)*Math.sin(a)+(y-D/2)*Math.cos(a))*b-z)]}
 function poly(v,col,edge='#151b1e88',lw=.7){g.beginPath();v.forEach((p,i)=>{let q=P(...p);i?g.lineTo(...q):g.moveTo(...q)});g.closePath();if(col){g.fillStyle=col;g.fill()}if(edge){g.strokeStyle=edge;g.lineWidth=lw;g.stroke()}}

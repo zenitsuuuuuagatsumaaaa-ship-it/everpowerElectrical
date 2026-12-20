@@ -1,3 +1,5 @@
+/* Core Services process animation: 5 steps (plan, estimate, install, test, maintain)
+   with clickable checkpoints and step details from content.js. */
 (() => {
   'use strict';
 

@@ -1,3 +1,4 @@
+/* Smart Controls section: copy layout and smart-living iframe sizing. */
 #automation { padding-block: clamp(60px, 6.35vw, 96px); border-block: 1px solid #323337; }
 #automation .automation-copy,
 #automation .automation-copy h2,

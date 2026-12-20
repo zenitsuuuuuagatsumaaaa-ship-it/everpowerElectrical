@@ -1,3 +1,13 @@
+/*
+  HT/LT section animation (canvas, no libraries)
+  ------------------------------------------------
+  Story: HT pole -> transformer -> LT panel boards -> building floors.
+  The energize sequence plays ONCE when scrolled into view; after that
+  only the power-flow pulses keep moving (see draw(t, flow) below).
+  The whole slab + objects float gently together (bob/tilt).
+  Status text follows site language via copy[] in content.js.
+  Edit positions with tx/bx/gx (transformer / panels / building x).
+*/
 (()=>{'use strict';
 const root=document.querySelector('#htlt .htlt-animation');if(!root)return;
 const c=root.querySelector('canvas'),g=c.getContext('2d'),status=root.querySelector('[data-htlt-status]');

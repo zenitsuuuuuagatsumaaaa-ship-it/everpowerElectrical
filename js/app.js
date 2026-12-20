@@ -1,3 +1,6 @@
+/* Everpower site — main app logic: language toggle (en/ta/hi), navigation,
+   services list rendering, contact inquiry form (WhatsApp/Gmail), assistant panel open/close.
+   Translations live in content.js (copy / services / steps). */
 'use strict';
 
 const $ = selector => document.querySelector(selector);
@@ -92,12 +95,13 @@ const assistant = $('#assistant');
 function openAssistant(open, restoreFocus = false) {
   assistant.hidden = !open;
   trigger.setAttribute('aria-expanded', String(open));
-  if (open) $('#assistant-close').focus();
+  if (open) ($('#chat-text') || $('#assistant-close')).focus();
   if (restoreFocus) trigger.focus();
 }
 trigger.addEventListener('click', () => openAssistant(assistant.hidden, !assistant.hidden));
 $('#assistant-close').addEventListener('click', () => openAssistant(false, true));
-$('#assistant-contact').addEventListener('click', () => {
+const assistantContact = $('#assistant-contact');
+if (assistantContact) assistantContact.addEventListener('click', () => {
   openAssistant(false);
   $('#contact').focus({ preventScroll: true });
 });
@@ -110,21 +114,7 @@ document.addEventListener('keydown', event => {
   }
 });
 
-function renderAssistant() {
-  $('#assistant-questions').replaceChildren(...questions.map((entry, index) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = translated(entry.question);
-    button.setAttribute('aria-pressed', String(activeQuestion === index));
-    button.addEventListener('click', () => {
-      activeQuestion = index;
-      pressed($$('#assistant-questions button'), button);
-      $('#assistant-answer').textContent = translated(entry.answer);
-    });
-    return button;
-  }));
-  if (activeQuestion !== null) $('#assistant-answer').textContent = translated(questions[activeQuestion].answer);
-}
+function renderAssistant() { /* chatbot.js handles the assistant panel */ }
 
 function showInquiryDraft(activeChannel, href) {
   const isEmail = activeChannel === 'email';

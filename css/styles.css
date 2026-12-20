@@ -1,3 +1,5 @@
+/* Everpower site — main stylesheet: layout, header, hero, sections, founder,
+   services, contact, footer, assistant trigger, responsive breakpoints. */
 :root {
   color-scheme: dark;
   --bg: #101113; --surface: #181a1e; --surface-deep: #131518; --line: #323337;

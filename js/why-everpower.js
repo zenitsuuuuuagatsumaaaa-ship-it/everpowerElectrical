@@ -1,3 +1,4 @@
+/* Why Everpower section: before/after comparison scenes and scroll triggers. */
 (() => {
   'use strict';
   const section = document.getElementById('why-everpower');

@@ -1,3 +1,4 @@
+/* Core Services process animation: canvas, step rail, labels and detail card. */
 .epRestore {
   --tracker-edge: 17%;
   --active-step: 0;

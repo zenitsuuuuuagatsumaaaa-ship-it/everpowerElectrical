@@ -1,0 +1,15 @@
+/* Everpower Assistant (mini chatbot) — panel layout, messages, chips, input.
+   Colours reuse site variables (--gold, --line, --ink) so it matches the theme. */
+#assistant { width: min(400px,calc(100% - 34px)); max-height: min(600px,calc(100dvh - 100px)); display:flex; flex-direction:column; overflow:hidden; }
+#assistant[hidden] { display:none; }
+.assistant-sub { color:var(--muted); font-size:.78rem; margin-top:2px; }
+.assistant-sub i { display:inline-block; width:7px; height:7px; border-radius:50%; background:#9fd7ad; margin-right:5px; }
+.chat-body { padding:14px; overflow-y:auto; display:flex; flex-direction:column; gap:9px; min-height:220px; }
+.chat-msg { max-width:88%; padding:10px 13px; font-size:.88rem; line-height:1.55; border-radius:12px 12px 12px 4px; background:#1f2124; border:1px solid var(--line); color:#e9e6da; white-space:pre-line; }
+.chat-msg.user { align-self:flex-end; border-radius:12px 12px 4px 12px; background:#2a2410; border-color:#8f7a3d; color:#f3d98b; }
+.chat-chips { display:flex; flex-wrap:wrap; gap:7px; padding:0 14px 11px; }
+.chat-chips button { background:transparent; border:1px solid #46484d; border-radius:999px; padding:6px 12px; color:#d8d4c7; font-size:.78rem; cursor:pointer; }
+.chat-chips button:hover { border-color:var(--gold); color:#f3d98b; }
+.chat-input { display:flex; gap:8px; padding:11px 13px; border-top:1px solid var(--line); }
+.chat-input input { flex:1; min-width:0; background:#121316; border:1px solid #33353b; border-radius:9px; color:var(--ink); padding:10px 12px; font-size:.9rem; }
+.chat-input button { background:var(--gold); border:0; border-radius:9px; color:#141310; font-weight:700; padding:0 16px; cursor:pointer; }

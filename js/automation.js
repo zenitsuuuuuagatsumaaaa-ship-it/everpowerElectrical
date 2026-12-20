@@ -1,1 +1,3 @@
+/* Smart Controls section: talks to the smart-living iframe (pages/smart-living-animation.html)
+   and forwards the selected site language into it via postMessage. */
 (()=>{const frame=document.querySelector("#automation .automation-demo-frame");if(!frame)return;addEventListener("message",event=>{if(event.origin!==location.origin||event.source!==frame.contentWindow||event.data?.type!=="smart-living-frame-height")return;const height=Number(event.data.height);if(Number.isFinite(height)&&height>0)frame.style.height=Math.ceil(height)+"px"});})();
