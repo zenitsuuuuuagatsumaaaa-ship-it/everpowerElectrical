@@ -13,6 +13,7 @@
   const toggle = figure.querySelector('.tower-toggle');
   const [expandLabel, assembleLabel] = toggle.children;
   const labels = [...scene.querySelectorAll('.tower-scene ol li')];
+  const labelTexts = labels.map(label => label.textContent);
   const roofIndex = labels.length - 1;
   const residentialIndex = roofIndex - 1;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -26,6 +27,7 @@
   const innerDistance = 40;
   const hoverCap = .65;
   const fullExpansion = .865;
+  const fullHeight = roofIndex * (floorHeight + floorGap) + 7;
   const clamp = value => Math.max(0, Math.min(1, value));
   const smooth = value => {
     const t = clamp(value);
@@ -141,7 +143,12 @@
   let expansion = reducedMotion.matches ? 0 : fullExpansion;
   let locked = null;
   let pointer = null;
-  let bounds;
+  const bounds = { left: 0, right: 0, top: 0, bottom: 0 };
+  let hasBounds = false;
+  let wasNear = false;
+  let cachedW = 0;
+  let cachedH = 0;
+  let sizeDirty = true;
   let tiltX = 0;
   let tiltY = 0;
   let time = 0;
@@ -171,7 +178,7 @@
   }
 
   function distanceToTower({ x, y }) {
-    if (!bounds) return Infinity;
+    if (!hasBounds) return Infinity;
     return Math.hypot(Math.max(bounds.left - x, 0, x - bounds.right), Math.max(bounds.top - y, 0, y - bounds.bottom));
   }
 
@@ -208,7 +215,7 @@
     schedule();
   });
   new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(scene);
+  if ('ResizeObserver' in window) new ResizeObserver(() => { sizeDirty = true; schedule(); }).observe(scene);
   else window.addEventListener('resize', schedule, { passive: true });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
@@ -221,6 +228,9 @@
     }).observe(scene);
   }
 
+  const levels = new Float64Array(labels.length);
+  let sortSin = 999;
+  let sortCos = 999;
   const shaded = new Map();
   function shades(hex) {
     if (!shaded.has(hex)) {
@@ -232,11 +242,16 @@
     return shaded.get(hex);
   }
 
+  equipment.forEach(items => items.forEach(item => {
+    item.push(item[0] + item[3] / 2, item[1] + item[4] / 2, shades(item[6]));
+  }));
+
   function drawFrame(now) {
     frameId = 0;
     if (!inView || document.hidden) return;
-    const w = canvas.clientWidth;
-    const h = canvas.clientHeight;
+    if (sizeDirty) { cachedW = canvas.clientWidth; cachedH = canvas.clientHeight; sizeDirty = false; }
+    const w = cachedW;
+    const h = cachedH;
     if (!w || !h) return;
     const dpr = Math.min(devicePixelRatio || 1, 2);
     const pixelWidth = Math.round(w * dpr);
@@ -257,7 +272,7 @@
     }
     const distance = pointer ? distanceToTower(pointer) : Infinity;
     const near = distance < outerDistance;
-    scene.classList.toggle('is-near', near);
+    if (near !== wasNear) { wasNear = near; scene.classList.toggle('is-near', near); }
     const hover = still ? 0 : hoverCap * smooth(1 - distance / outerDistance);
     const easing = still ? 1 : 1 - Math.exp(-delta * 4);
     const intro = !still && introTime < entryEnd;
@@ -269,7 +284,6 @@
 
     const labelRoom = w > 430 ? 106 : w < 340 ? 76 : 88;
     // Fit the full stack before projecting so expansion keeps one scale and ground anchor.
-    const fullHeight = roofIndex * (floorHeight + floorGap) + 7;
     const scale = Math.max(1, Math.min((w - labelRoom - 12) / 13.4, (h - 40) / fullHeight));
     const centerX = (w - labelRoom + 5) * .5;
     const centerY = h - 20 - 2.9 * scale;
@@ -278,13 +292,13 @@
     const pitch = .42 + tiltY * .06;
     const sin = Math.sin(angle);
     const cos = Math.cos(angle);
-    const levels = labels.map((_, level) => level * (floorHeight + expansion * floorGap));
-    bounds = {
-      left: centerX - 6.4 * scale,
-      right: centerX + 6.4 * scale,
-      top: centerY - (levels[roofIndex] + 3.2) * scale,
-      bottom: centerY + 2.9 * scale
-    };
+    const step = floorHeight + expansion * floorGap;
+    for (let level = 0; level < levels.length; level++) levels[level] = level * step;
+    bounds.left = centerX - 6.4 * scale;
+    bounds.right = centerX + 6.4 * scale;
+    bounds.top = centerY - (levels[roofIndex] + 3.2) * scale;
+    bounds.bottom = centerY + 2.9 * scale;
+    hasBounds = true;
 
     function project(x, y, z = 0) {
       const dx = x - width / 2;
@@ -294,11 +308,15 @@
 
     function trace(points) {
       context.beginPath();
-      points.forEach((point, index) => {
-        const [x, y] = project(...point);
-        if (index) context.lineTo(x, y);
+      for (let i = 0; i < points.length; i++) {
+        const point = points[i];
+        const dx = point[0] - width / 2;
+        const dy = point[1] - depth / 2;
+        const x = centerX + scale * (dx * cos - dy * sin);
+        const y = centerY + scale * ((dx * sin + dy * cos) * pitch - (point[2] || 0));
+        if (i) context.lineTo(x, y);
         else context.moveTo(x, y);
-      });
+      }
     }
 
     function polygon(points, fill, edge = '#141b1b55', lineWidth = .65) {
@@ -318,11 +336,11 @@
       context.stroke();
     }
 
-    function box(x, y, z, length, breadth, height, color) {
+    function box(x, y, z, length, breadth, height, color, preShaded) {
       const x2 = x + length;
       const y2 = y + breadth;
       const z2 = z + height;
-      const [side, front, top] = shades(color);
+      const [side, front, top] = preShaded || shades(color);
       polygon([[x2, y, z], [x2, y2, z], [x2, y2, z2], [x2, y, z2]], side);
       polygon([[x, y2, z], [x2, y2, z], [x2, y2, z2], [x, y2, z2]], front);
       polygon([[x, y, z2], [x2, y, z2], [x2, y2, z2], [x, y2, z2]], top);
@@ -336,17 +354,23 @@
     }
 
     function pulse(points, phase, color, radius) {
-      const path = points.map(point => project(...point));
-      const lengths = path.slice(1).map(([x, y], i) => Math.hypot(x - path[i][0], y - path[i][1]));
-      const distance = lengths.reduce((total, length) => total + length, 0);
+      let distance = 0;
+      let prev = project(points[0][0], points[0][1], points[0][2]);
+      const projected = [prev];
+      for (let i = 1; i < points.length; i++) {
+        const point = project(points[i][0], points[i][1], points[i][2]);
+        projected.push(point);
+        distance += Math.hypot(point[0] - prev[0], point[1] - prev[1]);
+        prev = point;
+      }
       let position = (phase % 1) * distance;
-      for (let i = 0; i < lengths.length; i++) {
-        const length = lengths[i];
+      for (let i = 0; i < projected.length - 1; i++) {
+        const [x, y] = projected[i];
+        const [x2, y2] = projected[i + 1];
+        const length = Math.hypot(x2 - x, y2 - y);
         if (!length) continue;
         if (position <= length) {
           const progress = position / length;
-          const [x, y] = path[i];
-          const [x2, y2] = path[i + 1];
           dot(x + (x2 - x) * progress, y + (y2 - y) * progress, radius, color);
           return;
         }
@@ -445,10 +469,16 @@
         pulse(plumbing, time * .28 + index * .17, '#97e4f5', 1.6);
       }
 
-      const sortDepth = ([x, y, , length, breadth]) => (x + length / 2) * sin + (y + breadth / 2) * cos;
-      equipment[index].sort((first, second) => sortDepth(first) - sortDepth(second) || first[2] - second[2]);
-      equipment[index].forEach(([x, y, elevation, length, breadth, tall, color]) =>
-        box(x, y, z + elevation, length, breadth, tall, color));
+      if (Math.abs(sin - sortSin) > .001 || Math.abs(cos - sortCos) > .001) {
+        sortSin = sin;
+        sortCos = cos;
+        for (const items of equipment) {
+          items.sort((a, b) => (a[7] * sin + a[8] * cos) - (b[7] * sin + b[8] * cos) || a[2] - b[2]);
+        }
+      }
+      for (const item of equipment[index]) {
+        box(item[0], item[1], z + item[2], item[3], item[4], item[5], item[6], item[9]);
+      }
 
       if (index === 0) {
         for (let i = 0; i < 4; i++) dot(...project(1 + i * 1.1, 2.25, z + .9), 1.4, '#ffd767');
@@ -512,7 +542,7 @@
         context.fillText(index === 0 ? 'B1' : index === roofIndex ? 'RF' : '0' + index, labelX, y - 5);
         context.fillStyle = '#d5dcd3';
         context.font = '11px Inter, Arial, sans-serif';
-        context.fillText(labels[index].textContent, labelX, y + 9, w - labelX - 3);
+        context.fillText(labelTexts[index], labelX, y + 9, w - labelX - 3);
       }
       context.globalAlpha = 1;
     });
