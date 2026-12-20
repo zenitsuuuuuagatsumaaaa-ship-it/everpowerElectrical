@@ -44,6 +44,7 @@
   <link rel="stylesheet" href="css/process-scene.css?v=14">
   <link rel="stylesheet" href="css/fire-protection-animation.css?v=14">
   <link rel="stylesheet" href="css/automation.css?v=14">
+  <link rel="stylesheet" href="css/htlt-animation.css?v=1">
   <script src="js/ambient-grid.js?v=14" defer></script>
   <script src="js/content.js?v=14" defer></script>
   <script src="js/app.js?v=14" defer></script>
@@ -51,6 +52,7 @@
   <script src="js/why-everpower.js?v=14" defer></script>
   <script src="js/hero-tower.js?v=19" defer></script><script src="js/automation.js?v=14" defer></script>
   <script src="js/fire-protection-animation.js?v=14" defer></script>
+  <script src="js/htlt-animation.js?v=1" defer></script>
   <style>
     .entry{position:fixed;inset:0;z-index:999;background:#0c0d0f;display:grid;place-items:center;text-align:center;overflow:hidden;transition:opacity .7s ease;font-family:"Space Grotesk",Inter,system-ui,sans-serif}
     .entry.done{opacity:0;pointer-events:none}
@@ -745,6 +747,22 @@
       <a class="button primary process-cta" href="#contact" data-t="automationCta">Design my smart space</a>
     </section>
 
+    <section class="section wrap" id="htlt" tabindex="-1" aria-labelledby="htlt-title" data-motion-region>
+      <div data-reveal>
+        <h2 class="section-lead" id="htlt-title" data-t="htltTitle">Electrical Contracting, HT/LT &amp; Panel Boards</h2>
+        <div class="process-intro">
+          <p class="process-promise" data-t="htltPromise">Power, engineered from incoming supply to final distribution.</p>
+          <p data-t="htltIntro">HT works, LT distribution, transformer installations and panel boards — with earthing, lightning protection, architectural lighting and electrical testing before handover.</p>
+        </div>
+        <div class="htlt-animation" data-htlt-animation>
+          <div class="htlt-stage"><canvas role="img" aria-label="Animated HT supply, transformer, LT panel boards and building floors energizing"></canvas></div>
+          <p class="htlt-status" data-htlt-status aria-live="polite">HT SUPPLY</p>
+          <div class="htlt-legend" aria-hidden="true"><span><i></i><span data-t="htltLegendHt">HT supply</span></span><span><i></i><span data-t="htltLegendTransformer">Transformer</span></span><span><i></i><span data-t="htltLegendLt">LT distribution</span></span></div>
+        </div>
+        <a class="button primary process-cta" href="#contact" data-t="htltCta">Discuss your electrical project</a>
+      </div>
+    </section>
+
     <section class="section wrap" id="fire-protection" tabindex="-1" aria-labelledby="fire-protection-title" data-motion-region>
       <div data-reveal>
         <h2 class="section-lead" id="fire-protection-title" data-t="fireProtectionTitle">Fire Protection Systems</h2>
@@ -767,8 +785,7 @@
       <noscript>
         <ul>
           <li>MEP Consulting, BOQ &amp; Blueprint Design</li>
-          <li>Electrical Contracting, HT/LT &amp; Panel Boards</li>
-          <li>Plumbing &amp; Sanitary Piping</li>
+                    <li>Plumbing &amp; Sanitary Piping</li>
           <li>Mechanical &amp; HVAC Ducting</li>
         </ul>
         <a class="text-link" href="#contact">Talk to our engineers</a>
@@ -831,7 +848,7 @@
         <h3 id="footer-services-title" data-t="navServices">Services</h3>
         <ul>
           <li><a href="#service-catalogue" data-t="footerServiceMep">MEP Consulting, BOQ &amp; Blueprint Design</a></li>
-          <li><a href="#service-catalogue" data-t="footerServiceElectrical">Electrical Contracting, HT/LT &amp; Panel Boards</a></li>
+          <li><a href="#htlt" data-t="footerServiceElectrical">Electrical Contracting, HT/LT &amp; Panel Boards</a></li>
           <li><a href="#service-catalogue" data-t="footerServicePlumbing">Plumbing &amp; Sanitary Piping</a></li>
           <li><a href="#service-catalogue" data-t="footerServiceMechanical">Mechanical &amp; HVAC Ducting</a></li>
           <li><a href="#automation" data-t="footerAutomation">Smart Controls</a></li>
