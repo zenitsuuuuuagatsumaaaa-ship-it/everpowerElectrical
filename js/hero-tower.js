@@ -20,8 +20,8 @@
   const depth = 7;
   const floorHeight = 1.65;
   const floorGap = 2.45 * .65;
-  const entryHold = 2.65;
-  const entryEnd = 5.1;
+  const entryHold = 1.6;
+  const entryEnd = 3.2;
   const outerDistance = 95;
   const innerDistance = 40;
   const hoverCap = .65;
@@ -261,7 +261,7 @@
     const hover = still ? 0 : hoverCap * smooth(1 - distance / outerDistance);
     const easing = still ? 1 : 1 - Math.exp(-delta * 4);
     const intro = !still && introTime < entryEnd;
-    if (!intro && !scene.dataset.buildingReady) { scene.dataset.buildingReady = '1'; dispatchEvent(new Event('everpower-building-ready')); }
+    if (introTime > 0.25 && !scene.dataset.buildingReady) { scene.dataset.buildingReady = '1'; dispatchEvent(new Event('everpower-building-ready')); }
     if (intro) expansion = fullExpansion * (1 - smooth((introTime - entryHold) / (entryEnd - entryHold)));
     else expansion += ((locked ?? hover) - expansion) * easing;
     tiltX += ((near && !still ? clamp(pointer.x / w) - .5 : 0) - tiltX) * easing;
