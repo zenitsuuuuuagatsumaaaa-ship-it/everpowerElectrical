@@ -137,8 +137,8 @@
     return items;
   });
 
-  let introTime = (reducedMotion.matches || sessionStorage.getItem('everpower-entry')) ? entryEnd : 0;
-  let expansion = (reducedMotion.matches || sessionStorage.getItem('everpower-entry')) ? 0 : fullExpansion;
+  let introTime = reducedMotion.matches ? entryEnd : 0;
+  let expansion = reducedMotion.matches ? 0 : fullExpansion;
   let locked = null;
   let pointer = null;
   let bounds;
