@@ -261,6 +261,7 @@
     const hover = still ? 0 : hoverCap * smooth(1 - distance / outerDistance);
     const easing = still ? 1 : 1 - Math.exp(-delta * 4);
     const intro = !still && introTime < entryEnd;
+    if (!intro && !scene.dataset.buildingReady) { scene.dataset.buildingReady = '1'; dispatchEvent(new Event('everpower-building-ready')); }
     if (intro) expansion = fullExpansion * (1 - smooth((introTime - entryHold) / (entryEnd - entryHold)));
     else expansion += ((locked ?? hover) - expansion) * easing;
     tiltX += ((near && !still ? clamp(pointer.x / w) - .5 : 0) - tiltX) * easing;
