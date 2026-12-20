@@ -338,3 +338,5 @@ html:not(.js) :is(.inquiry,.assistant-trigger) { display: none; }
   .founder-photo img { width: min(82vw,360px); }
   .founder-pill { padding: 14px 30px; }
 }
+
+.footer-contact address a[href^="mailto:"] { font-size: .88rem; white-space: nowrap; }
