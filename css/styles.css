@@ -334,7 +334,10 @@ html:not(.js) :is(.inquiry,.assistant-trigger) { display: none; }
 .footer-social svg { flex: none; color: var(--gold); }
 .footer-social small { display: block; color: var(--muted); font-size: .76rem; overflow-wrap: normal; word-break: keep-all; }
 @media (max-width: 760px) {
-  .founder-grid { grid-template-columns: 1fr; gap: 18px; }
+  .hero .eyebrow::before, .founder-section .section-kicker::before { display: none; }
+  .founder-grid { grid-template-columns: 1fr; gap: 18px; text-align: center; }
+  .founder-section .section-kicker { justify-content: center; }
+  .founder-text { margin-inline: auto; }
   .founder-photo img { width: min(82vw,360px); }
   .founder-pill { padding: 14px 30px; }
 }
