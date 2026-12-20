@@ -375,6 +375,7 @@ function setLanguage(value) {
   processLabels.forEach((label, index) => { label.textContent = translated(steps[index].title); });
   renderStepDetail();
   renderAssistant();
+  document.querySelector('.automation-demo-frame')?.contentWindow?.postMessage({ type: 'everpower-language', language: value }, location.origin);
   if (channel) clearInquiryDraft();
 }
 
@@ -392,5 +393,8 @@ languageChoices.forEach(choice => choice.addEventListener('click', () => {
   }
   setLanguageMenu(false, true);
 }));
+document.querySelector('.automation-demo-frame')?.addEventListener('load', event => {
+  event.target.contentWindow?.postMessage({ type: 'everpower-language', language }, location.origin);
+});
 root.classList.add('js');
 

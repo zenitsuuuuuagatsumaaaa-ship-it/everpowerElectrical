@@ -132,24 +132,24 @@ input[type=range]{width:100%;accent-color:var(--gold);cursor:pointer}
 </div>
 </section>
 
-<aside class="phone-wrap"><div class="phone"><i class="notch"></i><div class="scrollhint" aria-hidden="true"><span>Scroll down for more options</span><i>↓</i></div>
+<aside class="phone-wrap"><div class="phone"><i class="notch"></i><div class="scrollhint" aria-hidden="true"><span data-i18n="scrollHint">Scroll down for more options</span><i>↓</i></div>
 <div class="control-card">
-<div class="control-top"><strong>Home controls</strong><span class="home-pill">MY HOME</span></div>
-<div class="group-title">Lighting</div>
-<div class="device"><div class="device-icon">☼</div><div class="device-copy"><b>Main lights</b><small id="lightLabel"></small></div><button class="switch" data-control="lights" role="switch" aria-checked="false" aria-label="Toggle main lights"></button></div>
-<div class="device"><div class="device-icon">◉</div><div class="device-copy"><b>Accent lamp</b><small id="lampLabel"></small></div><button class="switch" data-control="lamp" role="switch" aria-checked="false" aria-label="Toggle accent lamp"></button></div>
-<div class="group-title">Appliances</div>
-<div class="device"><div class="device-icon">✣</div><div class="device-copy"><b>Ceiling fan</b><small id="fanLabel"></small></div><button class="switch" data-control="fan" role="switch" aria-checked="false" aria-label="Toggle ceiling fan"></button></div>
-<div class="device"><div class="device-icon">▣</div><div class="device-copy"><b>Television</b><small id="tvLabel"></small></div><button class="switch" data-control="tv" role="switch" aria-checked="false" aria-label="Toggle television"></button></div>
-<div class="device"><div class="device-icon">❄</div><div class="device-copy"><b>Air conditioner</b><small id="acLabel"></small></div><button class="switch" data-control="ac" role="switch" aria-checked="false" aria-label="Toggle air conditioner"></button></div>
-<div class="device"><div class="device-icon">▤</div><div class="device-copy"><b>Smart curtains</b><small id="curtainLabel"></small></div><button class="switch" data-control="curtains" role="switch" aria-checked="false" aria-label="Toggle curtains"></button></div>
-<div class="group-title">Temperature</div>
+<div class="control-top"><strong data-i18n="homeControls">Home controls</strong><span class="home-pill" data-i18n="myHome">MY HOME</span></div>
+<div class="group-title" data-i18n="lighting">Lighting</div>
+<div class="device"><div class="device-icon">☼</div><div class="device-copy"><b data-i18n="mainLights">Main lights</b><small id="lightLabel"></small></div><button class="switch" data-control="lights" role="switch" aria-checked="false" aria-label="Toggle main lights"></button></div>
+<div class="device"><div class="device-icon">◉</div><div class="device-copy"><b data-i18n="accentLamp">Accent lamp</b><small id="lampLabel"></small></div><button class="switch" data-control="lamp" role="switch" aria-checked="false" aria-label="Toggle accent lamp"></button></div>
+<div class="group-title" data-i18n="appliances">Appliances</div>
+<div class="device"><div class="device-icon">✣</div><div class="device-copy"><b data-i18n="ceilingFan">Ceiling fan</b><small id="fanLabel"></small></div><button class="switch" data-control="fan" role="switch" aria-checked="false" aria-label="Toggle ceiling fan"></button></div>
+<div class="device"><div class="device-icon">▣</div><div class="device-copy"><b data-i18n="television">Television</b><small id="tvLabel"></small></div><button class="switch" data-control="tv" role="switch" aria-checked="false" aria-label="Toggle television"></button></div>
+<div class="device"><div class="device-icon">❄</div><div class="device-copy"><b data-i18n="airConditioner">Air conditioner</b><small id="acLabel"></small></div><button class="switch" data-control="ac" role="switch" aria-checked="false" aria-label="Toggle air conditioner"></button></div>
+<div class="device"><div class="device-icon">▤</div><div class="device-copy"><b data-i18n="smartCurtains">Smart curtains</b><small id="curtainLabel"></small></div><button class="switch" data-control="curtains" role="switch" aria-checked="false" aria-label="Toggle curtains"></button></div>
+<div class="group-title" data-i18n="temperature">Temperature</div>
 <div class="temp-box">
-<div class="range-row"><span>Target temperature</span><output id="tempValue">22°C</output></div>
+<div class="range-row"><span data-i18n="targetTemperature">Target temperature</span><output id="tempValue">22°C</output></div>
 <input id="temperature" type="range" min="16" max="30" value="22" aria-label="Target temperature">
 </div>
-<div class="quick-actions"><button class="quick" id="allOn">Turn <span class="l">everything </span>on</button><button class="quick" id="allOff">Turn <span class="l">everything </span>off</button></div>
-<div class="status"><span>Connected devices</span><b id="deviceCount">0 / 6 active</b></div>
+<div class="quick-actions"><button class="quick" id="allOn"><span data-i18n="turnLead">Turn </span><span class="l" data-i18n="everything">everything </span><span data-i18n="turnOn">on</span></button><button class="quick" id="allOff"><span data-i18n="turnLead">Turn </span><span class="l" data-i18n="everything">everything </span><span data-i18n="turnOff">off</span></button></div>
+<div class="status"><span data-i18n="connectedDevices">Connected devices</span><b id="deviceCount">0 / 6 active</b></div>
 </div><i class="homebar"></i></div></aside>
 </main>
 </div>
@@ -304,24 +304,42 @@ C(.28,.35,.52,mat.pot,3.7,.27,-.15);
 for(let i=0;i<7;i++){const l=new THREE.Mesh(new THREE.SphereGeometry(.19,16,12),mat.plant);
 l.position.set(3.7+Math.cos(i*.9)*.28,.85+(i%3)*.16,-.15+Math.sin(i*.9)*.22);l.scale.set(.65,1.8,.48);l.rotation.z=(i-3)*.18;l.castShadow=true;room.add(l)}
 
+
+const I18N={
+en:{scrollHint:'Scroll down for more options',homeControls:'Home controls',myHome:'MY HOME',lighting:'Lighting',mainLights:'Main lights',accentLamp:'Accent lamp',appliances:'Appliances',ceilingFan:'Ceiling fan',television:'Television',airConditioner:'Air conditioner',smartCurtains:'Smart curtains',temperature:'Temperature',targetTemperature:'Target temperature',turnLead:'Turn ',everything:'everything ',turnOn:'on',turnOff:'off',connectedDevices:'Connected devices',smartControls:'Smart controls',device:'device',devices:'devices',active:'active',on:'On',off:'Off',ceilingSpots:'Ceiling spots',floorLamp:'Floor lamp',spinning:'Spinning',livingRoom:'Living room',displayActive:'Display active',display55:'55 inch display',coolingTo:'Cooling to ',cooling:'Cooling',closed:'Closed',open:'Open',window:'Window'},
+ta:{scrollHint:'மேலும் பார்க்க கீழே உருட்டவும்',homeControls:'வீட்டுக் கட்டுப்பாடுகள்',myHome:'என் வீடு',lighting:'விளக்குகள்',mainLights:'முதன்மை விளக்குகள்',accentLamp:'அலங்கார விளக்கு',appliances:'உபகரணங்கள்',ceilingFan:'மின்விசிறி',television:'தொலைக்காட்சி',airConditioner:'குளிர்சாதனம்',smartCurtains:'ஸ்மார்ட் திரைகள்',temperature:'வெப்பநிலை',targetTemperature:'இலக்கு வெப்பநிலை',turnLead:'',everything:'அனைத்தையும் ',turnOn:'இயக்கு',turnOff:'அணை',connectedDevices:'இணைந்த சாதனங்கள்',smartControls:'ஸ்மார்ட் கட்டுப்பாடுகள்',device:'சாதனம்',devices:'சாதனங்கள்',active:'செயலில்',on:'ஆன்',off:'ஆஃப்',ceilingSpots:'மேல் விளக்குகள்',floorLamp:'தரை விளக்கு',spinning:'சுழல்கிறது',livingRoom:'வரவேற்பறை',displayActive:'திரை இயங்குகிறது',display55:'55 அங்குலத் திரை',coolingTo:'குளிர்விக்கிறது ',cooling:'குளிர்விப்பு',closed:'மூடப்பட்டுள்ளது',open:'திறந்துள்ளது',window:'ஜன்னல்'},
+hi:{scrollHint:'और देखने के लिए नीचे स्क्रॉल करें',homeControls:'होम कंट्रोल',myHome:'मेरा घर',lighting:'लाइटिंग',mainLights:'मुख्य लाइटें',accentLamp:'एक्सेंट लैंप',appliances:'उपकरण',ceilingFan:'सीलिंग फैन',television:'टेलीविज़न',airConditioner:'एयर कंडीशनर',smartCurtains:'स्मार्ट पर्दे',temperature:'तापमान',targetTemperature:'लक्ष्य तापमान',turnLead:'',everything:'सब ',turnOn:'चालू करें',turnOff:'बंद करें',connectedDevices:'जुड़े उपकरण',smartControls:'स्मार्ट कंट्रोल',device:'उपकरण',devices:'उपकरण',active:'सक्रिय',on:'चालू',off:'बंद',ceilingSpots:'सीलिंग स्पॉट',floorLamp:'फ़्लोर लैंप',spinning:'घूम रहा है',livingRoom:'लिविंग रूम',displayActive:'डिस्प्ले चालू',display55:'55 इंच डिस्प्ले',coolingTo:'ठंडा कर रहा है ',cooling:'कूलिंग',closed:'बंद',open:'खुला',window:'खिड़की'}
+};
+let lang='en';try{const saved=localStorage.getItem('everpower-language');if(I18N[saved])lang=saved}catch(e){}
+const L=()=>I18N[lang]||I18N.en;
+function applyLanguage(value){
+ if(!I18N[value])return;lang=value;document.documentElement.lang=value;
+ document.querySelectorAll('[data-i18n]').forEach(node=>{const text=L()[node.dataset.i18n];if(text!==undefined)node.textContent=text});
+ sync();
+}
+addEventListener('message',event=>{
+ if(event.origin!==location.origin||event.data?.type!=='everpower-language')return;
+ applyLanguage(event.data.language);
+});
+
 const states={lights:false,lamp:false,fan:false,tv:false,ac:false,curtains:false};
 const $=s=>document.querySelector(s);
 function sync(){
  const n=Object.values(states).filter(Boolean).length,t=$('#temperature').value;
- $('#deviceCount').textContent=n+' / 6 active';
- $('#lightLabel').textContent=(states.lights?'On':'Off')+' · Ceiling spots';
- $('#lampLabel').textContent=(states.lamp?'On':'Off')+' · Floor lamp';
- $('#fanLabel').textContent=states.fan?'On · Spinning':'Off · Living room';
- $('#tvLabel').textContent=states.tv?'On · Display active':'Off · 55 inch display';
- $('#acLabel').textContent=states.ac?'On · Cooling to '+t+'°C':'Off · Cooling';
- $('#curtainLabel').textContent=states.curtains?'Closed · Window':'Open · Window';
+ $('#deviceCount').textContent=n+' / 6 '+L().active;
+ $('#lightLabel').textContent=(states.lights?L().on:L().off)+' · '+L().ceilingSpots;
+ $('#lampLabel').textContent=(states.lamp?L().on:L().off)+' · '+L().floorLamp;
+ $('#fanLabel').textContent=states.fan?L().on+' · '+L().spinning:L().off+' · '+L().livingRoom;
+ $('#tvLabel').textContent=states.tv?L().on+' · '+L().displayActive:L().off+' · '+L().display55;
+ $('#acLabel').textContent=states.ac?L().on+' · '+L().coolingTo+t+'°C':L().off+' · '+L().cooling;
+ $('#curtainLabel').textContent=(states.curtains?L().closed:L().open)+' · '+L().window;
  for(const k in states){const b=document.querySelector('[data-control="'+k+'"]');b.setAttribute('aria-checked',String(states[k]))}
  spots.forEach(l=>l.intensity=states.lights?26:0);spotMat.emissiveIntensity=states.lights?1.8:0;
  lampLight.intensity=states.lamp?16:0;shadeMat.emissiveIntensity=states.lamp?1.1:0;
  tvMat.emissiveIntensity=states.tv?1:0;tvGlow.intensity=states.tv?7:0;tvLed.emissive.set(states.tv?'#6bd68a':'#d9534f');
  acMat.emissiveIntensity=states.ac?.4:0;acLed.emissiveIntensity=states.ac?1.2:0;acLight.intensity=states.ac?4:0;air.visible=states.ac;
  conduit.emissiveIntensity=n?.9:.15;
- $('#sceneStatus').textContent=n?n+' device'+(n>1?'s':'')+' active':'Smart controls';
+ $('#sceneStatus').textContent=n?n+' '+(n>1?L().devices:L().device)+' '+L().active:L().smartControls;
 }
 document.querySelectorAll('[data-control]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.control;states[k]=!states[k];sync()}));
 $('#temperature').addEventListener('input',e=>{$('#tempValue').textContent=e.target.value+'°C';states.ac=true;sync()});
@@ -356,7 +374,7 @@ sc.addEventListener('scroll',()=>{if(!nudging&&sc.scrollTop>10)seen=true;chk()},
 ['wheel','touchstart','pointerdown'].forEach(e=>sc.addEventListener(e,()=>{seen=true;nudging=false;chk()},{passive:true}));
 new ResizeObserver(chk).observe(sc);
 setTimeout(()=>{if(seen||RM||sc.scrollHeight-sc.clientHeight<24)return;nudging=true;sc.scrollTo({top:100,behavior:'smooth'});setTimeout(()=>{sc.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{nudging=false;chk()},700)},900)},1200);
-chk();sync();tick();
+chk();applyLanguage(lang);tick();
 })();
 </script>
 <script>const reportFrameHeight=()=>parent.postMessage({type:"smart-living-frame-height",height:document.documentElement.scrollHeight},location.origin);new ResizeObserver(reportFrameHeight).observe(document.body);addEventListener("load",reportFrameHeight);addEventListener("resize",reportFrameHeight);reportFrameHeight();</script></body>
