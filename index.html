@@ -83,7 +83,7 @@
       let finished = false;
       const finish = () => {
         if (finished) return; finished = true;
-        location.reload();
+        entry.classList.add('done'); setTimeout(() => entry.remove(), 750);
       };
       const ready = () => {
         const imgs = [...document.querySelectorAll('.client-logo, header img')];
