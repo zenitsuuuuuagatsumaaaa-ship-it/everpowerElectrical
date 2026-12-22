@@ -325,7 +325,10 @@ html:not(.js) :is(.inquiry,.assistant-trigger) { display: none; }
 .founder-text { color: var(--muted); font-size: 1.02rem; max-width: 58ch; }
 .founder-name { margin-top: 28px; font: 700 1.35rem/1.2 var(--display); letter-spacing: -.03em; }
 .founder-role { margin-top: 5px; color: var(--muted); font-size: .93rem; }
-.founder-pill-row { display: flex; justify-content: center; margin-top: clamp(30px,4vw,48px); }
+/* Two trust pills sit as a centered pair; they wrap on small screens */
+.founder-pill-row { display: flex; justify-content: center; flex-wrap: wrap; gap: clamp(14px,2.5vw,28px); margin-top: clamp(30px,4vw,48px); }
+.founder-pill-world { color: var(--gold); }
+.founder-pill-world span { color: var(--ink); }
 .founder-pill { display: inline-flex; align-items: center; gap: clamp(16px,3vw,30px); padding: 18px clamp(34px,7vw,90px); border: 2px solid var(--gold); border-radius: 999px; background: radial-gradient(circle at 50% 38%,#2a2410,#141310 72%); box-shadow: 0 14px 34px #0000008c, 0 0 28px #ffd44733; }
 .founder-pill strong { color: var(--gold); font: 700 clamp(2.2rem,5vw,3.25rem)/1 var(--display); }
 .founder-pill span { font-size: .82rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
