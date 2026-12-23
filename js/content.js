@@ -132,7 +132,7 @@ const copy = {
   footerExplore: ['ஆராயுங்கள்', 'जानें'],
   footerAutomation: ['ஸ்மார்ட் கட்டுப்பாடுகள்', 'स्मार्ट कंट्रोल'],
   footerContact: ['தொடர்பு', 'संपर्क'],
-  footerServiceMep: ['MEP ஆலோசனை, BOQ மற்றும் வரைபடத் தயாரிப்பு', 'MEP परामर्श, BOQ और ब्लूप्रिंट डिज़ाइन'],
+  footerServiceMep: ['MEPF ஆலோசனை, சேவை, BOQ மற்றும் வரைபடத் தயாரிப்பு', 'MEPF परामर्श, सर्विसिंग, BOQ और ब्लूप्रिंट डिज़ाइन'],
   footerServiceElectrical: ['மின் ஒப்பந்தப் பணிகள், HT/LT மற்றும் பேனல் பலகைகள்', 'इलेक्ट्रिकल कॉन्ट्रैक्टिंग, HT/LT और पैनल बोर्ड'],
   footerServicePlumbing: ['குழாயமைப்பு மற்றும் சுகாதாரக் குழாய்கள்', 'प्लंबिंग और सैनिटरी पाइपिंग'],
   footerServiceMechanical: ['இயந்திர அமைப்புகள் மற்றும் HVAC காற்றுக் குழாய்கள்', 'मैकेनिकल और HVAC डक्टिंग'],
@@ -159,7 +159,7 @@ const ui = {
 const services = [
   {
     id: 'consulting', icon: 'plan',
-    name: ["MEP Consulting, Servicing, BOQ & Blueprint Design","MEP ஆலோசனை, சேவை, BOQ மற்றும் வரைபடத் தயாரிப்பு","MEP परामर्श, सर्विसिंग, BOQ और ब्लूप्रिंट डिज़ाइन"],
+    name: ["MEPF Consulting, Servicing, BOQ & Blueprint Design","MEPF ஆலோசனை, சேவை, BOQ மற்றும் வரைபடத் தயாரிப்பு","MEPF परामर्श, सर्विसिंग, BOQ और ब्लूप्रिंट डिज़ाइन"],
     scope: [
       ['2D and 3D AutoCAD blueprints and coordinated utility routes.', '2D மற்றும் 3D AutoCAD வரைபடங்கள், ஒருங்கிணைந்த வழித்தடங்கள்.', '2D और 3D AutoCAD ड्रॉइंग तथा समन्वित उपयोगिता मार्ग।'],
       ['Load schedules, equipment sizing and a pre-execution bill of quantities.', 'மின்சுமை அட்டவணை, உபகரண அளவீடு மற்றும் பணிக்கு முந்தைய பொருள் பட்டியல்.', 'लोड शेड्यूल, उपकरण साइज़िंग और काम से पहले मात्रा सूची।']
