@@ -268,7 +268,6 @@ html:not(.js) :is(.inquiry,.assistant-trigger) { display: none; }
   .client-row .client-label { border: 0; padding: 2px 0; }
   .marquee { --logo-row-height: 80px; }
   .client-logo { max-height: 60px; }
-  body:has(:is(.clients,.tower-toggle,#services,#service-catalogue).in-view) .assistant-trigger[aria-expanded="false"]:not(:focus) { visibility: hidden; }
   .section-heading { grid-template-columns: 1fr; gap: 15px; margin-bottom: 26px; }
   .contact-layout { gap: 35px; }
     .footer-grid { grid-template-columns: 1fr 1fr; }
