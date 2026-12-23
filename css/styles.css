@@ -214,11 +214,11 @@ html:not(.js) :is(.inquiry,.assistant-trigger) { display: none; }
 .footer-contact address svg { flex: none; color: var(--gold); }
 .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-block: 22px; padding-right: 64px; border-top: 1px solid var(--line); }
 .footer-bottom p { color: var(--muted); font-size: .87rem; }
-.assistant-trigger { position: fixed; z-index: 9; right: 17px; bottom: 17px; width: 48px; height: 48px; border-radius: 50%; color: #15130a; background: var(--gold); box-shadow: 0 6px 21px #0007; }
+/* Chatbot stays above every section while scrolling */
+.assistant-trigger { position: fixed; z-index: 999; right: 17px; bottom: 17px; width: 48px; height: 48px; border-radius: 50%; color: #15130a; background: var(--gold); box-shadow: 0 6px 21px #0007; }
 .assistant-trigger[aria-expanded="true"] { border-color: #17191b; }
-.contact-in-view .assistant-trigger[aria-expanded="false"]:not(:focus) { visibility: hidden; }
 .assistant-trigger svg { width: 23px; height: 23px; }
-.assistant { z-index: 10; position: fixed; right: 17px; bottom: 77px; width: min(360px,calc(100% - 34px)); max-height: min(480px,calc(100dvh - 100px)); overflow: auto; background: #17191b; border: 1px solid #5e5336; border-radius: 8px; box-shadow: 0 20px 65px #000a; }
+.assistant { z-index: 1000; position: fixed; right: 17px; bottom: 77px; width: min(360px,calc(100% - 34px)); max-height: min(480px,calc(100dvh - 100px)); overflow: auto; background: #17191b; border: 1px solid #5e5336; border-radius: 8px; box-shadow: 0 20px 65px #000a; }
 .assistant-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 15px; border-bottom: 1px solid var(--line); }
 .assistant-top h2 { font-size: 1.15rem; letter-spacing: -.03em; }
 .assistant-body { padding: 15px; }
