@@ -101,9 +101,6 @@ option { background-color: var(--surface); color: var(--ink); }
 }
 .intro { color: #d5d4cf; font-size: clamp(1rem, 1.45vw, 1.18rem); max-width: 33rem; margin: 22px 0 28px; }
 .reach { margin-top: 24px; color: var(--muted); font-size: .86rem; }
-/* Hero highlight chips from the Instagram bio */
-.hero-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 14px 0 0; padding: 0; }
-.hero-chips li { border: 1px solid #ffd44755; color: var(--gold); border-radius: 999px; padding: 6px 14px; font-size: .78rem; font-weight: 700; letter-spacing: .06em; }
 .reach-start { white-space: nowrap; }
 .reach-start svg { margin-inline-end: .5em; color: var(--gold); vertical-align: -.22em; }
 .hero-visual { min-width: 0; margin-block-start: -40px; }
