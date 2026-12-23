@@ -251,7 +251,7 @@ const processSceneLabels = {
 const questions = [
   {
     question: ['Can I start with design only?', 'வடிவமைப்புடன் மட்டும் தொடங்கலாமா?', 'क्या केवल डिज़ाइन से शुरू कर सकते हैं?'],
-    answer: ['Yes. Start with a site and load assessment, coordinated MEP drawings or a bill of quantities. You can also ask for turnkey execution.', 'ஆம். தள மற்றும் சுமை ஆய்வு, MEP வரைபடம் அல்லது பொருள் அளவுப் பட்டியலுடன் தொடங்கலாம். முழுமையான செயலாக்கத்தையும் கேட்கலாம்.', 'हाँ। साइट और लोड आकलन, समन्वित MEP ड्रॉइंग या मात्रा सूची से शुरू करें। आप टर्नकी कार्यान्वयन भी पूछ सकते हैं।']
+    answer: ['Yes. Start with a site and load assessment, coordinated MEPF drawings or a bill of quantities. You can also ask for turnkey execution.', 'ஆம். தள மற்றும் சுமை ஆய்வு, MEPF வரைபடம் அல்லது பொருள் அளவுப் பட்டியலுடன் தொடங்கலாம். முழுமையான செயலாக்கத்தையும் கேட்கலாம்.', 'हाँ। साइट और लोड आकलन, समन्वित MEPF ड्रॉइंग या मात्रा सूची से शुरू करें। आप टर्नकी कार्यान्वयन भी पूछ सकते हैं।']
   },
   {
     question: ['What is in the BOQ?', 'BOQ-வில் என்ன இருக்கும்?', 'BOQ में क्या होता है?'],

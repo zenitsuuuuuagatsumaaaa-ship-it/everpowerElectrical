@@ -154,7 +154,7 @@ inquiry.addEventListener('submit', event => {
   const email = fieldText('email');
   const notes = fieldText('notes');
   const message = [
-    'Hello Everpower Electric, I’d like to discuss an MEP project.',
+    'Hello Everpower Electric, I’d like to discuss an MEPF project.',
     '',
     phrase('name', 'Your name') + ': ' + fieldText('name'),
     phrase('company', 'Company or project') + ': ' + fieldText('company'),
@@ -167,7 +167,7 @@ inquiry.addEventListener('submit', event => {
 
   channel = event.submitter?.value === 'email' ? 'email' : 'whatsapp';
   const href = channel === 'email'
-    ? 'https://mail.google.com/mail/?view=cm&fs=1&to=everpowerengineers@gmail.com&su=' + encodeURIComponent('MEP project inquiry | ' + fieldText('company')) + '&body=' + encodeURIComponent(message)
+    ? 'https://mail.google.com/mail/?view=cm&fs=1&to=everpowerengineers@gmail.com&su=' + encodeURIComponent('MEPF project inquiry | ' + fieldText('company')) + '&body=' + encodeURIComponent(message)
     : 'https://wa.me/916381413466?text=' + encodeURIComponent(message);
   showInquiryDraft(channel, href);
   $('#inquiry-fallback').click();
