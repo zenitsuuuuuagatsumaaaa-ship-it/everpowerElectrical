@@ -1,4 +1,7 @@
-/* Ambient background: animated gold grid + dots behind every section.
+/* Ambient background: animated gold HEX grid + dots behind every section.
+   Client-chosen design (2026-12-25): honeycomb cells lighting in a slow
+   wave, keeping every existing effect — breathing, shine halo, blinking
+   nodes, gentle scroll parallax and the left content shade in CSS.
    Pauses when the tab is hidden to save battery/performance. */
 /* Everpower Ambient Energy Grid — approved blinking-only edition.
    No dependencies, moving particles, hover effects, or scroll hijacking. */
@@ -66,39 +69,45 @@
         g.fillRect(0,0,w,h);
       }
       const offset = reduced ? 0 : scroll*SETTINGS.scrollFactor;
-      // Preserve node identities across scroll wrapping; visible coordinates
-      // match the preview's modulo-based vertical grid shift.
-      const rowBase = Math.floor(offset/step);
-      const remainder = offset-rowBase*step;
-      function P(i,j) {
-        const x = w*0.78+i*step, y = h*0.5+j*step-remainder;
-        return [x+Math.sin(y*0.012+t*0.48)*SETTINGS.waveX,
-                y+Math.sin(x*0.013+t*0.38)*SETTINGS.waveY];
+      // --- Hex grid (client-chosen) -----------------------------------
+      // Same language as the old square grid: faint gold lines, stronger
+      // toward the right, halo bloom, breathing size, blinking nodes.
+      // Cell radius breathes with the same step value as before.
+      const R = step*0.6;                 // hexagon radius (~27px)
+      const dx = R*1.74, dy = R*1.5;      // honeycomb column/row spacing
+      const rowBase = Math.floor(offset/dy);
+      const remainder = offset-rowBase*dy;
+      function dot(x,y,r,color) {
+        g.fillStyle = color; g.beginPath(); g.arc(x,y,r,0,Math.PI*2); g.fill();
       }
       function bloom(x,y) {
         return envelope*Math.exp(-((x-sx)**2+(y-sy)**2)/(radius*radius*0.53));
       }
-      function line(a,b,k) {
-        g.beginPath(); g.moveTo(...a); g.lineTo(...b);
+      const cols = Math.ceil(w/dx)+2, rows = Math.ceil(h/dy)+2;
+      for (let r=-1;r<rows;r++) for (let c=-1;c<cols;c++) {
+        // Honeycomb centre; alternate rows shift by half a column.
+        const x = c*dx + (Math.abs(r+rowBase)%2 ? dx/2 : 0);
+        const y = r*dy - remainder;
+        const logicalR = r+rowBase;
+        // Slow brightness wave travelling across the honeycomb.
+        const wave = 0.5+0.5*Math.sin(x*0.01+y*0.008-t*1.8);
+        const k = (0.028+0.098*clamp(x/w))*(0.45+wave) + bloom(x,y)*0.43;
+        // One hexagon outline.
+        g.beginPath();
+        for (let k2=0;k2<6;k2++) {
+          const a = Math.PI/3*k2 + Math.PI/6;
+          const px = x+Math.cos(a)*R, py = y+Math.sin(a)*R;
+          if (k2) g.lineTo(px,py); else g.moveTo(px,py);
+        }
+        g.closePath();
         g.strokeStyle = `rgba(255,212,90,${clamp(k)})`;
-        g.lineWidth = 0.75; g.stroke();
-      }
-      function dot(x,y,r,color) {
-        g.fillStyle = color; g.beginPath(); g.arc(x,y,r,0,Math.PI*2); g.fill();
-      }
-      // Draw only viewport-adjacent grid segments.
-      const minI = Math.floor(-w*0.78/step)-2;
-      const maxI = Math.ceil(w*0.22/step)+2;
-      const minJ = Math.floor(-h*0.5/step)-2;
-      const maxJ = Math.ceil(h*0.5/step)+3;
-      for (let i=minI;i<=maxI;i++) for (let j=minJ;j<=maxJ;j++) {
-        const p = P(i,j), [x,y] = p, logicalJ = j+rowBase;
-        const k = 0.028+0.098*clamp(x/w), glow = bloom(x,y);
-        line(p,P(i+1,j),k+glow*0.43);
-        line(p,P(i,j+1),k+glow*0.43);
-        if ((i+logicalJ)%2===0) dot(x,y,1.1,`rgba(255,218,116,${k*1.5+glow*0.4})`);
-        if (!reduced && (i*13+logicalJ*7)%5===0) {
-          const phase = ((t/SETTINGS.blinkCycle+i*0.173+logicalJ*0.317)%1+1)%1;
+        g.lineWidth = 0.9;
+        g.stroke();
+        // Centre node on alternating cells, like the old grid dots.
+        if ((c+logicalR)%2===0) dot(x,y,1.1,`rgba(255,218,116,${clamp(k*1.5)})`);
+        // Blinking node when the wave crest passes (same blink feel).
+        if (!reduced && wave>0.94) {
+          const phase = ((t/SETTINGS.blinkCycle+c*0.173+logicalR*0.317)%1+1)%1;
           const pulse = Math.pow(Math.sin(Math.PI*phase),8)*clamp((x/w-0.2)*1.4);
           const a = pulse*0.58;
           if (a>0.025) {
