@@ -153,16 +153,22 @@ inquiry.addEventListener('submit', event => {
   const optionText = field => fields.namedItem(field).selectedOptions[0].textContent;
   const email = fieldText('email');
   const notes = fieldText('notes');
+  // Neat WhatsApp/email format: bold labels, blank lines between sections.
   const message = [
-    'Hello Everpower Electric, I’d like to discuss an MEPF project.',
+    'Hello Everpower Electric,',
+    'I’d like to discuss an *MEPF project*.',
     '',
-    phrase('name', 'Your name') + ': ' + fieldText('name'),
-    phrase('company', 'Company or project') + ': ' + fieldText('company'),
-    phrase('phone', 'Phone / WhatsApp') + ': ' + fieldText('phone'),
-    ...(email ? ['Email: ' + email] : []),
-    phrase('projectType', 'Project type') + ': ' + optionText('sector'),
-    phrase('scope', 'What do you need?') + ': ' + optionText('scope'),
-    ...(notes ? [phrase('notes', 'Project note') + ': ' + notes] : [])
+    '*' + phrase('name', 'Name') + ':* ' + fieldText('name'),
+    '*' + phrase('company', 'Company / Project') + ':* ' + fieldText('company'),
+    '',
+    '*' + phrase('phone', 'Phone / WhatsApp') + ':* ' + fieldText('phone'),
+    ...(email ? ['*Email:* ' + email] : []),
+    '',
+    '*' + phrase('projectType', 'Project type') + ':* ' + optionText('sector'),
+    '*' + phrase('scope', 'Requirement') + ':* ' + optionText('scope'),
+    ...(notes ? ['', '*' + phrase('notes', 'Project note') + ':*', notes] : []),
+    '',
+    'Thank you.'
   ].join('\n');
 
   channel = event.submitter?.value === 'email' ? 'email' : 'whatsapp';
