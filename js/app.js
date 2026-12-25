@@ -156,7 +156,7 @@ inquiry.addEventListener('submit', event => {
   // Neat WhatsApp/email format: bold labels, blank lines between sections.
   const message = [
     'Hello Everpower Electric,',
-    'I’d like to discuss an *MEPF project*.',
+    'I’d like to discuss a *project* with you.',
     '',
     '*' + phrase('name', 'Name') + ':* ' + fieldText('name'),
     '*' + phrase('company', 'Company / Project') + ':* ' + fieldText('company'),
@@ -173,7 +173,7 @@ inquiry.addEventListener('submit', event => {
 
   channel = event.submitter?.value === 'email' ? 'email' : 'whatsapp';
   const href = channel === 'email'
-    ? 'https://mail.google.com/mail/?view=cm&fs=1&to=everpowerengineers@gmail.com&su=' + encodeURIComponent('MEPF project inquiry | ' + fieldText('company')) + '&body=' + encodeURIComponent(message)
+    ? 'https://mail.google.com/mail/?view=cm&fs=1&to=everpowerengineers@gmail.com&su=' + encodeURIComponent('Project inquiry | ' + fieldText('company')) + '&body=' + encodeURIComponent(message)
     : 'https://wa.me/916381413466?text=' + encodeURIComponent(message);
   showInquiryDraft(channel, href);
   $('#inquiry-fallback').click();
