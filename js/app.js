@@ -146,11 +146,14 @@ inquiry.addEventListener('submit', event => {
   const phone = fields.namedItem('phone');
   name.setCustomValidity(name.value.trim() ? '' : translated(ui.nameBlank));
   company.setCustomValidity(company.value.trim() ? '' : translated(ui.companyBlank));
-  // Phone must be a 10-digit Indian mobile (allow +91 / 0 prefix).
+  // Worldwide service: Indian numbers 10 digits (+91/0 ok),
+  // international numbers with country code 7-15 digits total.
   let digitText = (phone.value.normalize('NFKC').match(/\p{Nd}/gu) || []).join('');
   if (digitText.length === 12 && digitText.startsWith('91')) digitText = digitText.slice(2);
   if (digitText.length === 11 && digitText.startsWith('0')) digitText = digitText.slice(1);
-  phone.setCustomValidity(digitText.length === 10 ? '' : translated(ui.phoneInvalid));
+  const phoneOk = digitText.length === 10 ||
+    (phone.value.trim().startsWith('+') && digitText.length >= 7 && digitText.length <= 15);
+  phone.setCustomValidity(phoneOk ? '' : translated(ui.phoneInvalid));
   if (!inquiry.reportValidity()) return;
   const fieldText = field => fields.namedItem(field).value.trim();
   const optionText = field => fields.namedItem(field).selectedOptions[0].textContent;

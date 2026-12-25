@@ -149,7 +149,7 @@ const ui = {
   closeAnswers: ['Close project answers', 'பதில்களை மூடு', 'जवाब बंद करें'],
   companyBlank: ['Enter a company or project name.', 'நிறுவனம் அல்லது திட்டப் பெயரை உள்ளிடுங்கள்.', 'कंपनी या परियोजना का नाम भरें।'],
   nameBlank: ['Enter your name.', 'உங்கள் பெயரை உள்ளிடுங்கள்.', 'अपना नाम भरें।'],
-  phoneInvalid: ['Enter a valid 10-digit phone number.', 'சரியான 10 இலக்க தொலைபேசி எண்ணை உள்ளிடுங்கள்.', 'सही 10 अंकों वाला फ़ोन नंबर भरें।'],
+  phoneInvalid: ['Enter a valid phone number (10 digits, or with country code like +971…).', 'சரியான தொலைபேசி எண்ணை உள்ளிடுங்கள் (10 இலக்கம், அல்லது +971 போன்ற நாட்டுக் குறியீட்டுடன்).', 'सही फ़ोन नंबर भरें (10 अंक, या +971 जैसे देश कोड के साथ)।'],
   readyWhatsApp: ['Your brief is ready. Review and send it in WhatsApp.', 'உங்கள் விவரம் தயார். வாட்ஸ்அப்பில் சரிபார்த்து அனுப்புங்கள்.', 'आपका विवरण तैयार है। WhatsApp में उसकी समीक्षा करके भेजें।'],
   readyEmail: ['Your brief is ready. Review and send it in your email app.', 'உங்கள் விவரம் தயார். மின்னஞ்சலில் சரிபார்த்து அனுப்புங்கள்.', 'आपका विवरण तैयार है। ईमेल ऐप में उसकी समीक्षा करके भेजें।'],
   reopenWhatsApp: ['Open WhatsApp draft', 'வாட்ஸ்அப் வரைவைத் திறக்கவும்', 'WhatsApp ड्राफ़्ट खोलें'],
