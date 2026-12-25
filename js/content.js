@@ -168,19 +168,19 @@ const services = [
     ]
   },
   {
-    id: 'plumbing', icon: 'water',
-    name: ["Plumbing & Sanitary Piping","குழாயமைப்பு மற்றும் சுகாதாரக் குழாய்கள்","प्लंबिंग और सैनिटरी पाइपिंग"],
-    scope: [
-      ['Water storage, distribution and pressure-boosting systems.', 'நீர் சேமிப்பு, விநியோகம் மற்றும் அழுத்த உயர்வு அமைப்புகள்.', 'जल भंडारण, वितरण और प्रेशर बूस्टिंग प्रणालियाँ।'],
-      ['Coordinated drainage, sanitary piping and concealed routes.', 'ஒருங்கிணைந்த வடிகால், கழிவுநீர்க் குழாய் மற்றும் மறை வழித்தடங்கள்.', 'समन्वित ड्रेनेज, सैनिटरी पाइपिंग और छिपे पाइप मार्ग।']
-    ]
-  },
-  {
     id: 'hvac', icon: 'air',
     name: ["Mechanical & HVAC Ducting","இயந்திர அமைப்புகள் மற்றும் HVAC காற்றுக் குழாய்கள்","मैकेनिकल और HVAC डक्टिंग"],
     scope: [
       ['Ventilation planning, duct routing and coordination with other services.', 'காற்றோட்டத் திட்டம், காற்றுக் குழாய் பாதை மற்றும் பிற அமைப்புகளுடன் ஒருங்கிணைப்பு.', 'वेंटिलेशन योजना, डक्ट रूटिंग और अन्य सेवाओं के साथ समन्वय।'],
       ['Cooling and exhaust equipment selected for the site requirements.', 'தளத்தின் தேவைகளுக்கு ஏற்ப குளிரூட்டல் மற்றும் வெளியேற்ற உபகரணங்கள்.', 'साइट की ज़रूरतों के अनुसार कूलिंग और एग्ज़ॉस्ट उपकरण।']
+    ]
+  },
+  {
+    id: 'plumbing', icon: 'water',
+    name: ["Plumbing & Sanitary Piping","குழாயமைப்பு மற்றும் சுகாதாரக் குழாய்கள்","प्लंबिंग और सैनिटरी पाइपिंग"],
+    scope: [
+      ['Water storage, distribution and pressure-boosting systems.', 'நீர் சேமிப்பு, விநியோகம் மற்றும் அழுத்த உயர்வு அமைப்புகள்.', 'जल भंडारण, वितरण और प्रेशर बूस्टिंग प्रणालियाँ।'],
+      ['Coordinated drainage, sanitary piping and concealed routes.', 'ஒருங்கிணைந்த வடிகால், கழிவுநீர்க் குழாய் மற்றும் மறை வழித்தடங்கள்.', 'समन्वित ड्रेनेज, सैनिटरी पाइपिंग और छिपे पाइप मार्ग।']
     ]
   }
 ];
