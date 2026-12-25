@@ -14,8 +14,8 @@
     breathingAmplitude: 1.8,
     waveX: 3.5,
     waveY: 2.3,
-    shineCycle: 12,
-    blinkCycle: 8,
+    shineCycle: 22,   // longer gap between glow wipes
+    blinkCycle: 14,   // slower node blinking
     scrollFactor: 0.10,
     maxDpr: 2
   });
@@ -90,7 +90,7 @@
         const y = r*dy - remainder;
         const logicalR = r+rowBase;
         // Slow brightness wave travelling across the honeycomb.
-        const wave = 0.5+0.5*Math.sin(x*0.01+y*0.008-t*1.8);
+        const wave = 0.5+0.5*Math.sin(x*0.01+y*0.008-t*0.65); // slow glow wipe
         const k = (0.016+0.056*clamp(x/w))*(0.45+wave) + bloom(x,y)*0.26; // gentler opacity
         // One hexagon outline.
         g.beginPath();
