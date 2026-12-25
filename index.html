@@ -140,6 +140,8 @@
     <symbol id="i-air" viewBox="0 0 24 24"><path d="M2 8h13a3 3 0 1 0-3-3M2 12h17a3 3 0 1 1-3 3M2 16h7a3 3 0 1 1-3 3"/></symbol>
     <symbol id="i-controls" viewBox="0 0 24 24"><path d="M6 3v7m0 4v7m6-18v12m0 4v2m6-18v3m0 4v11M3 10h6m0 9h6m0-13h6"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3H3v3c0 8 7 15 15 15h3v-4l-5-2-2 2a13 13 0 0 1-7-7l2-2-2-5Z"/></symbol>
+    <!-- Robot icon for the AI assistant button -->
+    <symbol id="i-robot" viewBox="0 0 24 24"><path d="M12 2v3"/><circle cx="12" cy="2" r="1" fill="currentColor"/><rect x="4" y="5" width="16" height="13" rx="3"/><path d="M2 10v4m20-4v4"/><circle cx="9" cy="11" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="11" r="1.3" fill="currentColor" stroke="none"/><path d="M9.5 15h5"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 1-9 9 9 9 0 0 1-4-.9L3 21l1.5-5A9 9 0 1 1 21 11Z"/><path d="M8 11h.01m4 0h.01m4 0h.01" stroke-width="2.8"/></symbol>
     <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01" stroke-width="2.8"/></symbol>
     <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/></symbol>
@@ -898,7 +900,7 @@
     </div>
   </footer>
   <!-- ASSISTANT: mini chatbot trigger + panel (js/chatbot.js) -->
-  <button class="icon-button assistant-trigger" id="assistant-trigger" type="button" aria-label="Quick project answers" aria-expanded="false" aria-controls="assistant"><svg aria-hidden="true"><use href="#i-chat"></use></svg></button>
+  <button class="icon-button assistant-trigger" id="assistant-trigger" type="button" aria-label="Everpower AI assistant" aria-expanded="false" aria-controls="assistant"><svg aria-hidden="true"><use href="#i-robot"></use></svg></button>
   <aside id="assistant" class="assistant" aria-labelledby="assistant-title" hidden>
     <div class="assistant-top"><div><h2 id="assistant-title" data-t="quickAnswers">Everpower Assistant</h2><p class="assistant-sub"><i></i><span data-t="assistantOnline">Typically replies instantly</span></p></div><button class="icon-button" type="button" id="assistant-close" aria-label="Close project answers">×</button></div>
     <div class="chat-body" id="chat-body" aria-live="polite"></div>
