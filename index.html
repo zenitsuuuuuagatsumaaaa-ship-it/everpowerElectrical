@@ -203,7 +203,7 @@
         <figure class="hero-visual" id="hero-tower" aria-labelledby="tower-caption" aria-describedby="tower-description">
           <div class="tower-scene" id="tower-scene">
             <canvas aria-hidden="true"></canvas>
-            <p id="tower-description" class="sr-only" data-t="towerDescription">Eight levels with electrical, plumbing, mechanical and fire protection systems. The fire protection network is shown in standby.</p>
+            <p id="tower-description" class="sr-only" data-t="towerDescription">Eight levels with mechanical, electrical, plumbing and fire protection systems. The fire protection network is shown in standby.</p>
             <ol class="sr-only" aria-label="Building levels">
               <li data-t="towerUtilities">Shared utilities</li>
               <li data-t="towerWarehouse">Warehousing</li>
@@ -216,7 +216,7 @@
             </ol>
           </div>
           <figcaption>
-            <div class="tower-meta"><span id="tower-caption" data-t="towerCaption">Living architecture model</span><span class="tower-legend"><span data-t="legendPower">Electrical</span><span data-t="towerWater">Plumbing</span><span data-t="towerMechanical">Mechanical</span><span data-t="towerFire">Fire protection</span></span></div>
+            <div class="tower-meta"><span id="tower-caption" data-t="towerCaption">Living architecture model</span><!-- Legend in MEPF order: Mechanical, Electrical, Plumbing, Fire --><span class="tower-legend"><span data-t="towerMechanical">Mechanical</span><span data-t="legendPower">Electrical</span><span data-t="towerWater">Plumbing</span><span data-t="towerFire">Fire protection</span></span></div>
             <button class="tower-toggle" type="button" aria-expanded="false" aria-controls="tower-scene" data-motion-region>
               <span data-t="towerExpand">Expand building</span><span data-t="towerAssemble" hidden>Assemble building</span>
               <span class="tower-toggle-icon" aria-hidden="true"></span>
