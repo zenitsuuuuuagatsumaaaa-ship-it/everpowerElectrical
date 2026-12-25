@@ -73,7 +73,7 @@
       // Same language as the old square grid: faint gold lines, stronger
       // toward the right, halo bloom, breathing size, blinking nodes.
       // Cell radius breathes with the same step value as before.
-      const R = step*0.6;                 // hexagon radius (~27px)
+      const R = step*0.88;                // hexagon radius (~40px, larger cells)
       const dx = R*1.74, dy = R*1.5;      // honeycomb column/row spacing
       const rowBase = Math.floor(offset/dy);
       const remainder = offset-rowBase*dy;
@@ -91,7 +91,7 @@
         const logicalR = r+rowBase;
         // Slow brightness wave travelling across the honeycomb.
         const wave = 0.5+0.5*Math.sin(x*0.01+y*0.008-t*1.8);
-        const k = (0.028+0.098*clamp(x/w))*(0.45+wave) + bloom(x,y)*0.43;
+        const k = (0.016+0.056*clamp(x/w))*(0.45+wave) + bloom(x,y)*0.26; // gentler opacity
         // One hexagon outline.
         g.beginPath();
         for (let k2=0;k2<6;k2++) {
