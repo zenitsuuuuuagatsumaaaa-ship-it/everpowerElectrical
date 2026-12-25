@@ -11,7 +11,7 @@
     shineIntensity: 0.20,
     animationSpeed: 0.25,
     gridSpacing: 45,
-    breathingAmplitude: 1.8,
+    breathingAmplitude: 0.7,  // gentle breath, not pulsing
     waveX: 3.5,
     waveY: 2.3,
     shineCycle: 22,   // longer gap between glow wipes
@@ -56,7 +56,7 @@
       const t = reduced ? 0 : clock;
       g.fillStyle = '#101113';
       g.fillRect(0, 0, w, h);
-      const step = SETTINGS.gridSpacing + Math.sin(t*0.52)*SETTINGS.breathingAmplitude;
+      const step = SETTINGS.gridSpacing + Math.sin(t*0.30)*SETTINGS.breathingAmplitude;
       const cycle = (t % SETTINGS.shineCycle)/SETTINGS.shineCycle;
       const envelope = reduced ? 0 : Math.pow(Math.sin(Math.PI*cycle),4)*SETTINGS.shineIntensity;
       const sx = w*0.8, sy = h*0.47, radius = Math.max(130,w*0.43);
