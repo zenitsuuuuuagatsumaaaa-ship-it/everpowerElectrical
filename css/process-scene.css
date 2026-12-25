@@ -149,3 +149,7 @@
 @media (prefers-reduced-motion: reduce) {
   .epRestore *, .epRestore *::after { animation: none !important; transition: none !important; }
 }
+
+/* Swipe left/right on the building changes stage; vertical scroll stays free. */
+#process-scene { touch-action: pan-y; cursor: grab; }
+#process-scene:active { cursor: grabbing; }

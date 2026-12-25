@@ -591,6 +591,24 @@
     started = true;
     timers = entryTimes.map((delay, position) => setTimeout(() => select(position + 1), delay));
   }
+
+  // Mobile swipe on the building: swipe left = next stage, right = previous.
+  // Vertical page scrolling still works (touch-action: pan-y in CSS).
+  let swipeStartX = null, swipeStartY = null;
+  canvas.addEventListener('pointerdown', event => {
+    swipeStartX = event.clientX;
+    swipeStartY = event.clientY;
+  });
+  canvas.addEventListener('pointerup', event => {
+    if (swipeStartX === null) return;
+    const dx = event.clientX - swipeStartX;
+    const dy = event.clientY - swipeStartY;
+    swipeStartX = swipeStartY = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return; // tap or vertical scroll
+    const next = dx < 0 ? active + 1 : active - 1;
+    if (next >= 0 && next < buttons.length) chooseManually(next);
+  });
+  canvas.addEventListener('pointercancel', () => { swipeStartX = swipeStartY = null; });
   buttons.forEach((button, index) => button.addEventListener('click', () => chooseManually(index)));
   labels.forEach((label, index) => label.addEventListener('click', () => chooseManually(index)));
   document.addEventListener('visibilitychange', syncFrames);
